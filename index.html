@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingzway | Portal</title>
+    <script src="https://upload-widget.cloudinary.com/global/all.js" type="text/javascript"></script>
+    <style>
+        :root { --gold: #D4AF37; --dark: #111; --card: #1A1A1A; --text: #FDF8E7; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background: var(--dark); color: var(--text); padding-bottom: 80px; }
+        
+        /* Premium Header */
+        header { background: #000; padding: 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--gold); }
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+        .logo-k { font-size: 2.5rem; font-weight: bold; color: var(--gold); font-family: serif; }
+        .title-text h1 { color: #fff; font-size: 1.2rem; text-transform: uppercase; margin-bottom: 2px; }
+        .title-text p { color: var(--gold); font-size: 0.8rem; letter-spacing: 2px; }
+        .qr-icon { font-size: 1.5rem; color: var(--gold); cursor: pointer; }
+
+        /* App Screens */
+        .screen { display: none; padding: 15px; max-width: 600px; margin: auto; animation: fadeIn 0.3s; }
+        #home-screen { display: block; } /* Home is visible by default */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Home Navigation Buttons */
+        .main-menu-btn { display: flex; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--gold); padding: 20px; border-radius: 12px; margin-top: 15px; font-size: 1.2rem; font-weight: bold; color: var(--gold); cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        .main-menu-btn:active { background: var(--gold); color: #000; }
+
+        /* Back Button */
+        .back-btn { display: inline-block; color: #888; font-size: 0.9rem; margin-bottom: 15px; cursor: pointer; text-decoration: underline; }
+
+        /* Food Dashboard (From previous code) */
+        .categories { display: flex; overflow-x: auto; padding-bottom: 10px; gap: 10px; border-bottom: 1px solid #333; margin-bottom: 15px; }
+        .categories::-webkit-scrollbar { display: none; }
+        .cat-btn { background: #222; color: #aaa; border: 1px solid #333; padding: 8px 15px; border-radius: 20px; white-space: nowrap; font-size: 0.85rem; cursor: pointer; }
+        .cat-btn.active { background: var(--gold); color: #000; font-weight: bold; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .card { background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid #333; display: flex; flex-direction: column; }
+        .card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+        .info { padding: 12px; display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; }
+        .name { font-size: 0.9rem; color: #fff; font-weight: bold; margin-bottom: 5px; }
+        .price { color: var(--gold); font-weight: bold; margin-bottom: 10px; }
+        .add-btn { background: #333; color: var(--gold); border: 1px solid var(--gold); padding: 8px; border-radius: 6px; font-weight: bold; cursor: pointer; text-align: center; }
+
+        /* Event Form */
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: var(--gold); font-size: 0.9rem; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #444; background: #222; color: #fff; border-radius: 5px; }
+        .btn-gold { width: 100%; padding: 14px; background: var(--gold); color: #000; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+
+        /* Floating Cart */
+        #cart-floater { position: fixed; bottom: 20px; right: 20px; background: var(--gold); color: #000; width: 60px; height: 60px; border-radius: 30px; display: flex; justify-content: center; align-items: center; font-size: 24px; box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4); z-index: 1000; cursor: pointer; display: none; }
+        #cart-count { position: absolute; top: 0; right: 0; background: red; color: white; font-size: 12px; width: 22px; height: 22px; border-radius: 11px; display: flex; justify-content: center; align-items: center; font-weight: bold; }
+
+        /* Admin & Footer */
+        .footer-admin { text-align: center; margin-top: 40px; }
+        .admin-link { color: #555; font-size: 12px; text-decoration: underline; cursor: pointer; }
+        #admin-panel { background: var(--card); padding: 20px; border-radius: 12px; display: none; border: 1px solid var(--gold); margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <div class="logo-k">K</div>
+        <div class="title-text">
+            <h1>Kingzway</h1>
+            <p>EATERY & LOUNGE</p>
+        </div>
+    </div>
+    <div class="qr-icon" onclick="alert('QR Code generator coming soon!')">🔳</div>
+</header>
+
+<div id="home-screen" class="screen">
+    <div class="main-menu-btn" onclick="openScreen('food-screen')">
+        Place Order <span>➔</span>
+    </div>
+    <div class="main-menu-btn" onclick="bookRoom()">
+        Book A Room <span>➔</span>
+    </div>
+    <div class="main-menu-btn" onclick="openScreen('event-screen')">
+        Host Event <span>➔</span>
+    </div>
+    
+    <div class="footer-admin">
+        <p class="admin-link" onclick="checkPin()">Manager Access</p>
+    </div>
+    
+    <div id="admin-panel">
+        <h3 style="color: var(--gold); margin-bottom: 10px;">Manager Dashboard</h3>
+        <button id="upload_widget" class="btn-gold" style="background:#444; color:#fff;">📸 1. Upload Dish Photo</button>
+        <input type="text" id="p-name" placeholder="Dish Name (e.g. Kingzway Special)">
+        <input type="number" id="p-price" placeholder="Price (Naira)">
+        <select id="p-cat">
+            <option value="Combo Deals">Combo Deals</option>
+            <option value="Supa & Premium">Supa & Premium</option>
+            <option value="Swallow">Swallow</option>
+            <option value="Extras">Extras</option>
+        </select>
+        <button id="save-btn" class="btn-gold">2. Save to Live Menu</button>
+        <button class="btn-gold" style="background: transparent; color: #888; border: 1px solid #444;" onclick="document.getElementById('admin-panel').style.display='none'">Close</button>
+    </div>
+</div>
+
+<div id="food-screen" class="screen">
+    <div class="back-btn" onclick="openScreen('home-screen')">← Back to Main Menu</div>
+    
+    <div class="categories">
+        <div class="cat-btn active" onclick="filterMenu('All')">All Menu</div>
+        <div class="cat-btn" onclick="filterMenu('Combo Deals')">Combo Deals</div>
+        <div class="cat-btn" onclick="filterMenu('Supa & Premium')">Supa & Premium</div>
+        <div class="cat-btn" onclick="filterMenu('Swallow')">Swallow</div>
+        <div class="cat-btn" onclick="filterMenu('Extras')">Extras</div>
+    </div>
+
+    <div id="loader" style="text-align:center; padding:40px; color: var(--gold);">Loading Menu...</div>
+    <div class="grid" id="product-grid"></div>
+</div>
+
+<div id="event-screen" class="screen">
+    <div class="back-btn" onclick="openScreen('home-screen')">← Back to Main Menu</div>
+    <h2 style="color: var(--gold); margin-bottom: 20px;">Host Your Event</h2>
+    
+    <div class="form-group">
+        <label>Type of Event</label>
+        <select id="event-type">
+            <option value="Birthday Party">Birthday Party</option>
+            <option value="Business Meeting">Business Meeting</option>
+            <option value="Romantic Date">Romantic Date</option>
+            <option value="Night Party">Night Party</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Select Date</label>
+        <input type="date" id="event-date">
+    </div>
+    <div class="form-group">
+        <label>Expected Guests</label>
+        <input type="number" id="event-guests" placeholder="e.g. 10">
+    </div>
+    
+    <button class="btn-gold" onclick="sendEventRequest()">Send Request via WhatsApp</button>
+</div>
+
+<div id="cart-floater" onclick="checkout()">
+    🛒 <div id="cart-count">0</div>
+</div>
+
+<script>
+    const API_URL = "https://sheetdb.io/api/v1/m289i9u0iuc4w";
+    const CLOUD_NAME = "Dktworpi8";
+    const PRESET = "kingzway"; // Make sure to use Kingzway preset if you fixed it, or "Winnie collection"
+    const WHATSAPP = "2348032958122";
+    
+    let allProducts = [];
+    let cart = [];
+    let imgUrl = "";
+
+    // --- SCREEN NAVIGATION LOGIC ---
+    function openScreen(screenId) {
+        // Hide all screens
+        document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+        // Show the target screen
+        document.getElementById(screenId).style.display = 'block';
+        window.scrollTo(0,0);
+        
+        // Handle floating cart visibility
+        if(screenId === 'food-screen' && cart.length > 0) {
+            document.getElementById('cart-floater').style.display = 'flex';
+        } else {
+            document.getElementById('cart-floater').style.display = 'none';
+        }
+    }
+
+    // --- WHATSAPP LOGIC ---
+    function bookRoom() {
+        let msg = "👑 *KINGZWAY INQUIRY*\nHello, I would like to book a room. Please let me know the availability and rates.";
+        window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`);
+    }
+
+    function sendEventRequest() {
+        let type = document.getElementById('event-type').value;
+        let date = document.getElementById('event-date').value;
+        let guests = document.getElementById('event-guests').value;
+        
+        if(!date) return alert("Please select a date!");
+        
+        let msg = `👑 *NEW EVENT INQUIRY*\n*Event:* ${type}\n*Date:* ${date}\n*Expected Guests:* ${guests}\n\nI would like to host this at Kingzway Lounge.`;
+        window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`);
+    }
+
+    // --- FOOD MENU LOGIC ---
+    async function loadProducts() {
+        try {
+            const res = await fetch(API_URL);
+            allProducts = await res.json();
+            document.getElementById('loader').style.display = 'none';
+            renderGrid(allProducts);
+        } catch (e) { document.getElementById('loader').innerText = "Network Error."; }
+    }
+
+    function renderGrid(data) {
+        const grid = document.getElementById('product-grid');
+        grid.innerHTML = data.map(p => `
+            <div class="card">
+                <img src="${p.image}" alt="${p.name}">
+                <div class="info">
+                    <div class="name">${p.name}</div>
+                    <div class="price">₦${Number(p.price).toLocaleString()}</div>
+                    <div class="add-btn" onclick="addToCart('${p.name}', ${p.price})">+ ADD</div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function filterMenu(category) {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        event.target.classList.add('active');
+        if(category === 'All') renderGrid(allProducts);
+        else renderGrid(allProducts.filter(p => p.category === category));
+    }
+
+    function addToCart(name, price) {
+        cart.push({name, price});
+        document.getElementById('cart-floater').style.display = 'flex';
+        document.getElementById('cart-count').innerText = cart.length;
+        
+        const btn = event.target;
+        btn.innerText = "ADDED!";
+        btn.style.background = "var(--gold)";
+        btn.style.color = "#000";
+        setTimeout(() => { btn.innerText = "+ ADD"; btn.style.background = "#333"; btn.style.color = "var(--gold)"; }, 1000);
+    }
+
+    function checkout() {
+        let table = prompt("Enter Table Number (or type 'Takeaway'):", "Table 1");
+        if(!table) return;
+        let msg = `👑 *KINGZWAY FOOD ORDER*\n*Location:* ${table}\n\n`;
+        let total = 0;
+        cart.forEach(item => {
+            msg += `🍽️ ${item.name} (₦${Number(item.price).toLocaleString()})\n`;
+            total += Number(item.price);
+        });
+        msg += `\n*GRAND TOTAL: ₦${total.toLocaleString()}*`;
+        window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`);
+    }
+
+    // --- ADMIN LOGIC ---
+    function checkPin() {
+        if(prompt("Enter Manager PIN:") === "King2026") {
+            document.getElementById('admin-panel').style.display = 'block';
+        } else { alert("Unauthorized"); }
+    }
+
+    const myWidget = cloudinary.createUploadWidget({ cloudName: CLOUD_NAME, uploadPreset: PRESET }, (error, result) => {
+        if (!error && result && result.event === "success") {
+            imgUrl = result.info.secure_url;
+            document.getElementById('upload_widget').innerText = "✅ Photo Ready!";
+        }
+    });
+    document.getElementById("upload_widget").addEventListener("click", () => myWidget.open());
+
+    document.getElementById('save-btn').addEventListener('click', async () => {
+        const name = document.getElementById('p-name').value;
+        const price = document.getElementById('p-price').value;
+        const category = document.getElementById('p-cat').value;
+        if (!name || !price || !imgUrl) return alert("Fill all details and upload photo!");
+        document.getElementById('save-btn').innerText = "Saving...";
+        try {
+            const response = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: [{ name, price, category, image: imgUrl }] }) });
+            if (response.ok) { alert("Dish Saved!"); location.reload(); } 
+            else { alert("Database locked."); document.getElementById('save-btn').innerText = "Try Again"; }
+        } catch (e) { alert("Error."); }
+    });
+
+    loadProducts();
+</script>
+</body>
+</html>
